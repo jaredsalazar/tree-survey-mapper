@@ -397,6 +397,30 @@ header #bSave[hidden]{display:none!important}
 main.noL.noR{grid-template-columns:minmax(0,1fr)}main.noL.noR #mapwrap{grid-column:1}@media(max-width:900px){main.noL.noR{grid-template-rows:minmax(0,1fr)}}
 @media(max-width:760px) and (orientation:portrait){main.noL.noR{grid-template-rows:minmax(0,1fr)}}
 @media(orientation:landscape) and (max-height:600px){main.noL.noR{grid-template-columns:minmax(0,1fr)}}
+/* Desktop browser fit: keep the map and panels inside the viewport, with independent panel scrolling. */
+@media(min-width:761px){
+ html,body{width:100%;height:100%;height:100dvh;min-width:320px;min-height:0;overflow:hidden}
+ body{grid-template-rows:minmax(48px,auto) minmax(0,1fr) auto}
+ header,footer{min-width:0}
+ main{width:100%;min-width:0;min-height:0;overflow:hidden;grid-template-columns:minmax(245px,280px) minmax(0,1fr) minmax(340px,400px)}
+ #left,#detail{width:auto;min-width:0;min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#839687 transparent}
+ #mapwrap{grid-column:2;min-width:0;min-height:0}
+ #detail{grid-column:3}
+ main.noL{grid-template-columns:minmax(0,1fr) minmax(340px,400px)}
+ main.noL #mapwrap{grid-column:1}
+ main.noL #detail{grid-column:2}
+ main.noR{grid-template-columns:minmax(245px,280px) minmax(0,1fr)}
+ main.noR #mapwrap{grid-column:2}
+ main.noL.noR{grid-template-columns:minmax(0,1fr)}
+ main.noL.noR #mapwrap{grid-column:1}
+ #left::-webkit-scrollbar,#detail::-webkit-scrollbar{width:8px}
+ #left::-webkit-scrollbar-thumb,#detail::-webkit-scrollbar-thumb{background:#839687;border-radius:8px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ main{grid-template-columns:minmax(220px,250px) minmax(0,1fr) minmax(310px,340px)}
+ main.noL{grid-template-columns:minmax(0,1fr) minmax(310px,340px)}
+ main.noR{grid-template-columns:minmax(220px,250px) minmax(0,1fr)}
+}
 </style></head><body>
 <header><div class="brand"><h1>Tree Survey Mapper</h1><span id="stat" aria-live="polite">No survey loaded</span><button id="bSync" aria-label="Team sync status">○ Signed out</button></div>
 <nav class="toolbar" aria-label="Mapper controls"><div class="view-switch"><button id="bL" class="tg" aria-pressed="false">Trees</button><button id="bR" class="tg" aria-pressed="false">Details</button></div>
